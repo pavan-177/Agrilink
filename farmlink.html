@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriLink – Buy and Sell Farm Products</title>
+<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHOxs2U5VflYXDpZ6BUpSQ2pJXlAuV7sHbu7KDYcfFGg&s=10">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #14301F;
+    --green-2: #1F4A30;
+    --gold: #F5B942;
+    --cream: #FAF7F0;
+    --line: #E7E1D2;
+    --text: #1B2A1E;
+    --serif: Fraunces, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Manrope, system-ui, sans-serif; background: var(--cream); color: var(--text); }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { font-family: var(--serif); }
+
+  /* Header */
+  header { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 20; }
+  .nav { display: flex; align-items: center; gap: 28px; min-height: 76px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 27px var(--serif); text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 50% 0 50% 0; background: var(--gold); }
+  .nav-links { display: flex; gap: 28px; flex: 1; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; font-weight: 600; font-size: 15px; opacity: .92; }
+  .nav-links a:hover { color: var(--gold); opacity: 1; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; position: relative; }
+  .btn { min-height: 46px; padding: 0 24px; border: 0; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); color: var(--green); }
+  .btn-dark { background: var(--green); color: #fff; }
+  .btn-dark:hover { background: var(--green-2); }
+  .btn-line { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.55); }
+  .icon-btn { position: relative; width: 44px; height: 44px; border: 0; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .icon-btn:hover { background: rgba(255,255,255,.12); }
+  .icon-btn.profile { border: 2px solid rgba(255,255,255,.8); }
+  .badge { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; border-radius: 9px; background: var(--gold); color: var(--green); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .menu { position: absolute; top: 56px; right: 0; background: #fff; color: var(--text); border-radius: 14px; min-width: 200px; box-shadow: 0 12px 32px rgba(0,0,0,.22); padding: 8px; display: none; }
+  .menu.open { display: block; }
+  .menu button, .menu a { display: block; width: 100%; text-align: left; padding: 12px 14px; border: 0; background: none; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; }
+  .menu button:hover, .menu a:hover { background: #EEF3E6; }
+
+  /* Hero */
+  .hero { background: radial-gradient(900px 400px at 85% 30%, #2A5C3E 0%, transparent 70%), var(--green); color: #fff; padding: 56px 0 96px; border-radius: 0 0 48px 48px; }
+  .hero-grid { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .hero-copy { flex: 1 1 520px; }
+  .eyebrow { display: inline-block; font-size: 13px; letter-spacing: .12em; font-weight: 700; color: var(--gold); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.08; font-weight: 700; margin: 0 0 16px; }
+  .hero p { font-size: 18px; line-height: 1.55; margin: 0 0 28px; max-width: 540px; opacity: .92; }
+  .search { display: flex; gap: 8px; background: #fff; border-radius: 18px; padding: 8px; max-width: 620px; flex-wrap: wrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .search input { flex: 1 1 240px; min-height: 48px; border: 0; outline: none; font: inherit; font-size: 16px; padding: 0 14px; color: var(--text); background: #fff; }
+  .search button { min-height: 48px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .chip { min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-weight: 600; font-size: 14px; transition: all .15s; }
+  .chip:hover { border-color: var(--gold); }
+  .chip.active { background: var(--gold); border-color: var(--gold); color: var(--green); }
+
+  .hero-art { flex: 1 1 340px; display: flex; justify-content: center; align-items: center; min-height: 320px; position: relative; }
+  .disc { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+  .disc svg { width: 80%; height: 80%; }
+  .d1 { width: 230px; height: 230px; background: #FBE3DE; left: 8%; top: 4%; }
+  .d2 { width: 190px; height: 190px; background: #FCE7D0; right: 6%; top: 34%; }
+  .d3 { width: 150px; height: 150px; background: #FBF1CC; left: 28%; bottom: 0; }
+
+  /* Trust strip */
+  .strip { margin-top: -48px; position: relative; z-index: 2; }
+  .strip-box { background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(20,48,31,.12); display: flex; flex-wrap: wrap; }
+  .strip-item { flex: 1 1 220px; padding: 22px 26px; border-right: 1px solid var(--line); }
+  .strip-item:last-child { border-right: 0; }
+  .strip-item b { display: block; font: 700 17px var(--serif); margin-bottom: 4px; }
+  .strip-item span { font-size: 14px; opacity: .8; }
+
+  /* Ticker */
+  .ticker .container { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; min-height: 64px; font-size: 14px; margin-top: 8px; }
+  .ticker .label { font-size: 12px; letter-spacing: .12em; font-weight: 800; background: var(--gold); padding: 6px 12px; border-radius: 999px; }
+
+  /* Products */
+  .section { padding: 32px 0 48px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+  .section-head h2 { font-size: 34px; font-weight: 700; margin: 0; }
+  .section-head a { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+  .card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(20,48,31,.14); }
+  .card-img { position: relative; height: 180px; display: flex; align-items: center; justify-content: center; }
+  .card-img svg { width: 62%; height: 82%; transition: transform .3s; }
+  .card:hover .card-img svg { transform: scale(1.08) rotate(-2deg); }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--green); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+  .heart { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .heart.on { color: #D9382B; }
+  .heart.on svg { fill: currentColor; }
+  .card-body { padding: 18px 20px 20px; }
+  .card-body h3 { margin: 0; font-size: 20px; font-weight: 600; }
+  .price { font-size: 22px; font-weight: 800; color: var(--green-2); margin: 4px 0 6px; }
+  .price small { font-size: 14px; font-weight: 600; opacity: .7; }
+  .farmer { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 16px; opacity: .85; }
+  .card .btn { width: 100%; border-radius: 12px; }
+  .empty { padding: 40px; text-align: center; grid-column: 1 / -1; }
+
+  /* Panels */
+  .panels { display: flex; gap: 24px; flex-wrap: wrap; padding-bottom: 64px; }
+  .panel { flex: 1 1 380px; border-radius: 24px; padding: 36px; }
+  .panel h3 { font-size: 28px; margin: 0 0 10px; }
+  .panel p { margin: 0 0 20px; line-height: 1.55; max-width: 420px; }
+  .panel.buy { background: #E3EDD3; }
+  .panel.sell { background: #FBE6B5; }
+
+  footer { background: var(--green); color: #fff; padding: 32px 0; font-size: 14px; }
+
+  /* Modal + toast */
+  .overlay { position: fixed; inset: 0; background: rgba(10,25,15,.55); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+  .overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 22px; padding: 32px; width: 100%; max-width: 410px; }
+  .modal h2 { margin: 0 0 18px; font-size: 28px; }
+  .modal label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+  .modal input { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 14px; border: 1.5px solid #C9C3B1; border-radius: 10px; font: inherit; }
+  .modal .row { display: flex; gap: 10px; margin-top: 8px; }
+  .modal .row .btn { flex: 1; border-radius: 12px; }
+  .btn-outline { background: #fff; border: 2px solid var(--green) !important; color: var(--green); }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--green); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 700px) { .hero-art { display: none; } .container { padding: 0 20px; } }
+
+  /* Sell page */
+  .sell-page { padding: 40px 0 64px; }
+  .sell-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .sell-top h2 { font-size: 34px; margin: 0; }
+  .sell-layout { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .form-card, .mine-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px; }
+  .form-card { flex: 1 1 480px; }
+  .mine-card { flex: 1 1 300px; }
+  .mine-card h3 { margin: 0 0 14px; font-size: 22px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: block; font-weight: 700; font-size: 14px; }
+  .field.full { grid-column: 1 / -1; }
+  .field input, .field select { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 14px; border: 1.5px solid #C9C3B1; border-radius: 10px; font: inherit; background: #fff; color: var(--text); }
+  .field input:focus, .field select:focus { outline: 2px solid var(--gold); border-color: var(--green); }
+  .photo-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .photo-row img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); display: none; }
+  .photo-row input { min-height: auto; padding: 10px; }
+  .mine-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .mine-item:last-child { border-bottom: 0; }
+  .mine-item small { display: block; opacity: .7; }
+  .mine-item button { border: 0; background: #FBE3DE; color: #A3281C; border-radius: 8px; padding: 8px 12px; font-weight: 700; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><span class="logo-mark"></span>AgriLink</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#products">Buy</a>
+      <a href="#sell">Sell</a>
+      <a href="#prices">Prices Today</a>
+      <a href="#farmers">Farmers</a>
+      <a href="#help">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-gold" id="postListing">Post a Listing</button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn profile" id="profileBtn" aria-label="Profile and login" aria-haspopup="true" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <div class="menu" id="profileMenu">
+        <button id="menuLogin">Log in</button>
+        <button id="menuRegister">Create account</button>
+        <a href="#">My orders</a>
+        <a href="#">My listings</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="homeView">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">FARM TO TABLE, DIRECTLY</span>
+        <h1>Fresh from the farm, fairly priced.</h1>
+        <p>AgriLink connects farmers and buyers with no middlemen, so growers earn more and you get produce at its best.</p>
+        <form class="search" id="searchForm" role="search">
+          <input id="searchInput" type="search" aria-label="Search produce" placeholder="Search tomatoes, onions, bananas...">
+          <button type="submit">Search</button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="container">
+      <div class="strip-box">
+        <div class="strip-item"><b>Support Farmers</b><span>Fair value for hard work</span></div>
+        <div class="strip-item"><b>Better Prices</b><span>No unnecessary middlemen</span></div>
+        <div class="strip-item"><b>Fresh and Organic</b><span>Straight from trusted farms</span></div>
+        <div class="strip-item"><b>Transparent</b><span>Know where food comes from</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ticker" id="prices">
+    <div class="container" id="tickerRow"></div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Fresh near you</h2>
+        <a href="#">View all listings</a>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="sell">
+    <div class="container panels">
+      <div class="panel buy">
+        <h3>For buyers</h3>
+        <p>Compare prices from farms across the region and order in bulk.</p>
+        <button class="btn btn-dark">Start buying</button>
+      </div>
+      <div class="panel sell">
+        <h3>For farmers</h3>
+        <p>List your harvest, set your price and reach buyers directly.</p>
+        <button class="btn btn-dark" id="startSelling">Start selling</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="sell-page" id="sellPage" hidden>
+  <div class="container">
+    <div class="sell-top">
+      <h2>Add your product</h2>
+      <button class="btn btn-dark" id="backHome">← Back to marketplace</button>
+    </div>
+    <div class="sell-layout">
+      <form class="form-card" id="sellForm">
+        <div class="form-grid">
+          <label class="field">Product name
+            <input id="pName" type="text" required maxlength="40" placeholder="e.g. Green chillies"></label>
+          <label class="field">Category
+            <select id="pCategory" required>
+              <option>Vegetables</option><option>Fruits</option><option>Grains</option>
+              <option>Pulses</option><option>Dairy</option><option>Spices</option><option>Seeds</option>
+            </select></label>
+          <label class="field">Price (₹)
+            <input id="pPrice" type="number" min="1" step="0.5" required placeholder="40"></label>
+          <label class="field">Unit
+            <select id="pUnit"><option>kg</option><option>bunch</option><option>dozen</option><option>litre</option><option>quintal</option></select></label>
+          <label class="field">Quantity available
+            <input id="pQty" type="number" min="1" required placeholder="100"></label>
+          <label class="field">Quality tag
+            <select id="pTag"><option>Fresh</option><option>Organic</option></select></label>
+          <label class="field">Farm / Farmer name
+            <input id="pFarm" type="text" required maxlength="40" placeholder="Your farm name"></label>
+          <label class="field">Location
+            <input id="pPlace" type="text" required maxlength="30" placeholder="e.g. Coimbatore"></label>
+          <label class="field full">Product photo (optional)
+            <div class="photo-row">
+              <img id="photoPreview" alt="Preview">
+              <input id="pPhoto" type="file" accept="image/*">
+            </div></label>
+        </div>
+        <button class="btn btn-dark" type="submit" style="margin-top:22px;width:100%">Publish listing</button>
+      </form>
+      <aside class="mine-card">
+        <h3>Your listings</h3>
+        <div id="mineList"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer id="help">
+  <div class="container">© 2026 AgriLink. Connecting farmers and buyers directly.</div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle">Log in</h2>
+    <form id="authForm">
+      <label id="nameWrap" hidden>Full name<input type="text" id="nameInput" autocomplete="name"></label>
+      <label>Email or phone<input type="text" id="idInput" autocomplete="username" required></label>
+      <label>Password<input type="password" id="pwInput" autocomplete="current-password" required minlength="6"></label>
+      <div class="row">
+        <button type="button" class="btn btn-outline" id="closeModal">Cancel</button>
+        <button type="submit" class="btn btn-dark" id="submitAuth">Log in</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  /* ---------- Built-in illustrations (used when a product has no photo) ---------- */
+  const ART = {
+    tomato: `<svg viewBox="0 0 120 100"><circle cx="34" cy="68" r="17" fill="#E4503F"/><circle cx="90" cy="68" r="19" fill="#E4503F"/><circle cx="60" cy="56" r="31" fill="#D9382B"/><ellipse cx="49" cy="44" rx="9" ry="5" fill="#fff" opacity=".28" transform="rotate(-30 49 44)"/><path d="M60 26l-12 5 9 3-5 6 8-3 0 0 8 3-5-6 9-3z" fill="#3E8E41"/></svg>`,
+    spinach: `<svg viewBox="0 0 120 100"><path d="M60 94C28 84 22 44 60 12c38 32 32 72 0 82z" fill="#256B30" transform="rotate(-30 60 94)"/><path d="M60 94C28 84 22 44 60 12c38 32 32 72 0 82z" fill="#2F7D3A" transform="rotate(30 60 94)"/><path d="M60 94C28 84 22 44 60 12c38 32 32 72 0 82z" fill="#3E9648"/><path d="M60 90V26" stroke="#A9DB9A" stroke-width="2.5" fill="none"/><path d="M60 62l-12-12M60 48l10-10" stroke="#A9DB9A" stroke-width="2" fill="none"/></svg>`,
+    carrot: `<svg viewBox="0 0 120 100"><g transform="rotate(-22 60 50)"><path d="M10 52L88 38Q98 52 88 66z" fill="#F28C28"/><path d="M34 50l8-1M52 54l8-1M66 44l8-1" stroke="#D9741A" stroke-width="2"/><path d="M92 52c8-14 18-14 24-10-8 2-14 6-24 10zm0 0c8 12 18 14 24 10-8-2-14-6-24-10z" fill="#3E9648"/></g><g transform="rotate(14 60 50) translate(4 10)"><path d="M12 52L82 42Q90 52 82 62z" fill="#F5A04A"/><path d="M86 52c6-10 14-10 20-8-6 2-12 4-20 8z" fill="#2F7D3A"/></g></svg>`,
+    onion: `<svg viewBox="0 0 120 100"><path d="M60 34c-5-9-3-16 0-22 3 6 5 13 0 22z" fill="#D9B38C"/><ellipse cx="60" cy="62" rx="34" ry="30" fill="#A83A7A"/><path d="M42 40C32 56 36 76 48 90M60 32v60M78 40C88 56 84 76 72 90" stroke="#7E2A5C" stroke-width="2.5" fill="none"/><ellipse cx="46" cy="50" rx="7" ry="4" fill="#fff" opacity=".25" transform="rotate(-35 46 50)"/><path d="M54 92l-3 6M60 92v7M66 92l3 6" stroke="#D9B38C" stroke-width="2"/></svg>`,
+    banana: `<svg viewBox="0 0 120 100"><path d="M14 36C22 82 78 92 108 48c-6-3-10-2-14 2C76 74 44 70 30 32z" fill="#F6C945" stroke="#C79A1C" stroke-width="2" stroke-linejoin="round"/><path d="M22 28C34 72 84 80 104 40c-5-1-8 0-12 4C76 64 48 62 34 26z" fill="#FBDD6E" stroke="#C79A1C" stroke-width="2" stroke-linejoin="round" transform="translate(0 -6)"/><circle cx="104" cy="46" r="3.5" fill="#6B4A1E"/><path d="M22 20l8-2 2 8-8 2z" fill="#6B4A1E"/></svg>`,
+    rice: `<svg viewBox="0 0 120 100"><path d="M28 36h64l8 56H20z" fill="#E8D8B0"/><path d="M38 36c4-12 40-12 44 0z" fill="#D2BE8C"/><circle cx="60" cy="64" r="15" fill="#fff" opacity=".7"/><path d="M52 66c3-10 13-10 16 0M60 52v6" stroke="#3E8E41" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#D2BE8C" stroke-width=".8"><ellipse cx="12" cy="90" rx="5" ry="2.2" transform="rotate(-20 12 90)"/><ellipse cx="108" cy="92" rx="5" ry="2.2" transform="rotate(25 108 92)"/><ellipse cx="100" cy="96" rx="5" ry="2.2"/><ellipse cx="20" cy="96" rx="5" ry="2.2" transform="rotate(15 20 96)"/></g></svg>`,
+    turmeric: `<svg viewBox="0 0 120 100"><rect x="14" y="48" width="64" height="20" rx="10" fill="#E3A21A" transform="rotate(-16 46 58)"/><rect x="26" y="62" width="62" height="18" rx="9" fill="#D18C10" transform="rotate(10 57 71)"/><rect x="38" y="36" width="52" height="16" rx="8" fill="#EDB22E" transform="rotate(-6 64 44)"/><path d="M26 54l6 2M44 50l5 2M60 74l5-1M72 68l5 1" stroke="#A86A08" stroke-width="2"/><path d="M76 94Q100 56 116 94z" fill="#E8A317"/></svg>`,
+    dal: `<svg viewBox="0 0 120 100"><path d="M18 58h84c0 26-18 38-42 38S18 84 18 58z" fill="#8A5A2B"/><path d="M22 60Q60 14 98 60z" fill="#E8B923"/><g fill="#F6D45A"><circle cx="46" cy="48" r="4"/><circle cx="62" cy="40" r="4"/><circle cx="76" cy="50" r="4"/><circle cx="56" cy="54" r="4"/><circle cx="38" cy="58" r="3.5"/><circle cx="84" cy="58" r="3.5"/><circle cx="68" cy="58" r="3.5"/></g></svg>`
+  };
+  const TINT = { tomato:"#FBE3DE", spinach:"#E1F0DA", carrot:"#FCE7D0", onion:"#F3DDEA", banana:"#FBF1CC", rice:"#F3ECDB", turmeric:"#FBEBC8", dal:"#F6EAC8" };
+
+  /* ---------- Sample data (replace with your backend / API)
+     To use a real photo, set image: "images/tomatoes.jpg" (or any URL). ---------- */
+  const PRODUCTS = [
+    { id:1, name:"Tomato", art:"tomato",   price:40,  unit:"kg",    farm:"GreenNest Farms",    place:"Coimbatore", tag:"Organic", category:"Vegetables", image:"" },
+    { id:2, name:"Spinach",  art:"spinach",  price:30,  unit:"bunch", farm:"Farmora Farms",  place:"Erode",      tag:"Fresh",   category:"Vegetables", image:"" },
+    { id:3, name:"Carrots",  art:"carrot",   price:35,  unit:"kg",    farm:"Bhoomi Farms",  place:"Tiruppur",   tag:"Organic", category:"Vegetables", image:"" },
+    { id:4, name:"Onions",   art:"onion",    price:30,  unit:"kg",    farm:"FloraFields Farms",    place:"Karur",      tag:"Fresh",   category:"Vegetables", image:"" },
+    { id:5, name:"Bananas",  art:"banana",   price:50,  unit:"kg",    farm:"GoldenLeaf Farms", place:"Dindigul",   tag:"Fresh",   category:"Fruits",     image:"" },
+    { id:6, name:"Rice",     art:"rice",     price:55,  unit:"kg",    farm:"Marutham Farms",   place:"Thanjavur",  tag:"Fresh",   category:"Grains",     image:"" },
+    { id:7, name:"Turmeric", art:"turmeric", price:120, unit:"kg",    farm:"Suvarna Farms",    place:"Erode",      tag:"Organic", category:"Spices",     image:"" },
+    { id:8, name:"Toor Dal", art:"dal",      price:110, unit:"kg",    farm:"Annapoorna Farms",    place:"Salem",      tag:"Fresh",   category:"Pulses",     image:"" }
+  ];
+  const CATEGORIES = ["All","Vegetables","Fruits","Grains","Pulses","Dairy","Spices","Seeds"];
+
+  let activeCategory = "All", query = "", cart = [], liked = new Set();
+  try { cart = JSON.parse(localStorage.getItem("agrilink_cart")) || []; } catch (e) { cart = []; }
+  const $ = (id) => document.getElementById(id);
+
+  function renderHero() {
+    $("heroArt").innerHTML =
+      `<div class="disc d1">${ART.tomato}</div><div class="disc d2">${ART.carrot}</div><div class="disc d3">${ART.banana}</div>`;
+  }
+  function renderChips() {
+    $("chips").innerHTML = CATEGORIES.map(c => `<button class="chip ${c===activeCategory?"active":""}" data-cat="${c}">${c}</button>`).join("");
+  }
+  function renderTicker() {
+    $("tickerRow").innerHTML = '<span class="label">PRICES TODAY</span>' +
+      PRODUCTS.slice(0,5).map(p => `<span><b>${p.name}</b> ₹${p.price}/${p.unit}</span>`).join("");
+  }
+  const HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+  const PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  function renderGrid() {
+    const list = PRODUCTS.filter(p => (activeCategory==="All"||p.category===activeCategory) && p.name.toLowerCase().includes(query.toLowerCase()));
+    $("grid").innerHTML = list.length ? list.map(p => `
+      <article class="card">
+        <div class="card-img" style="background:${TINT[p.art]||"#EEF3E6"}">
+          ${p.image ? `<img src="${p.image}" alt="${p.name}">` : ART[p.art]}
+          <span class="tag">${p.tag}</span>
+          <button class="heart ${liked.has(p.id)?"on":""}" data-like="${p.id}" aria-label="Save ${p.name}">${HEART}</button>
+        </div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price} <small>/ ${p.unit}</small></div>
+          <div class="farmer">${PIN}${p.farm} · ${p.place}</div>
+          <button class="btn btn-dark" data-add="${p.id}">Add to Cart</button>
+        </div>
+      </article>`).join("") : '<p class="empty">No products found. Try another search.</p>';
+  }
+  function updateCart() {
+    $("cartCount").textContent = cart.reduce((n,i) => n+i.qty, 0);
+    try { localStorage.setItem("agrilink_cart", JSON.stringify(cart)); } catch (e) {}
+  }
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  $("chips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    activeCategory = b.dataset.cat; renderChips(); renderGrid();
+  });
+  $("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault(); query = $("searchInput").value.trim(); renderGrid();
+    $("products").scrollIntoView({ behavior: "smooth" });
+  });
+  $("grid").addEventListener("click", (e) => {
+    const like = e.target.closest("[data-like]");
+    if (like) { const id = Number(like.dataset.like); liked.has(id) ? liked.delete(id) : liked.add(id); like.classList.toggle("on"); return; }
+    const b = e.target.closest("[data-add]"); if (!b) return;
+    const id = Number(b.dataset.add), item = cart.find(i => i.id === id);
+    item ? item.qty++ : cart.push({ id, qty: 1 });
+    updateCart(); toast("Added to cart");
+  });
+  $("cartBtn").addEventListener("click", () => {
+    const total = cart.reduce((s,i) => {
+      const p = PRODUCTS.find(p => p.id===i.id);
+      return s + (p ? i.qty * p.price : 0);
+    }, 0);
+    toast(cart.length ? `Cart total: ₹${total}` : "Your cart is empty");
+  });
+
+  const menu = $("profileMenu"), profileBtn = $("profileBtn");
+  profileBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    profileBtn.setAttribute("aria-expanded", menu.classList.toggle("open"));
+  });
+  document.addEventListener("click", () => { menu.classList.remove("open"); profileBtn.setAttribute("aria-expanded", false); });
+
+  let mode = "login";
+  function openModal(m) {
+    mode = m;
+    $("modalTitle").textContent = m==="login" ? "Log in" : "Create account";
+    $("submitAuth").textContent = m==="login" ? "Log in" : "Sign up";
+    $("nameWrap").hidden = m==="login";
+    $("overlay").classList.add("open"); menu.classList.remove("open");
+    (m==="login" ? $("idInput") : $("nameInput")).focus();
+  }
+  function closeModal() { $("overlay").classList.remove("open"); }
+  $("menuLogin").addEventListener("click", () => openModal("login"));
+  $("menuRegister").addEventListener("click", () => openModal("register"));
+  $("closeModal").addEventListener("click", closeModal);
+  $("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+  $("authForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    // TODO: send to your backend, e.g. fetch("/api/login", { method: "POST", body: JSON.stringify({...}) })
+    closeModal(); toast(mode==="login" ? "Logged in (demo)" : "Account created (demo)");
+  });
+
+  /* ---------- Sell page ---------- */
+  const ART_BY_CAT = { Vegetables:"spinach", Fruits:"banana", Grains:"rice", Pulses:"dal", Spices:"turmeric", Dairy:"rice", Seeds:"dal" };
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+  let myListings = [];
+  try { myListings = JSON.parse(localStorage.getItem("agrilink_listings")) || []; } catch (e) { myListings = []; }
+  PRODUCTS.push(...myListings);
+  let photoData = "";
+
+  function saveListings() {
+    try { localStorage.setItem("agrilink_listings", JSON.stringify(myListings)); }
+    catch (e) { toast("Storage full - listing kept for this session only"); }
+  }
+  function showSell() {
+    $("homeView").hidden = true; $("sellPage").hidden = false;
+    menu.classList.remove("open"); renderMine();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function showHome() {
+    $("sellPage").hidden = true; $("homeView").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function renderMine() {
+    $("mineList").innerHTML = myListings.length
+      ? myListings.map(p => `
+        <div class="mine-item">
+          <div><b>${p.name}</b><small>₹${p.price}/${p.unit} · ${p.qty} ${p.unit} available</small></div>
+          <button data-del="${p.id}">Remove</button>
+        </div>`).join("")
+      : '<p style="opacity:.7;margin:0">You have not added any products yet.</p>';
+  }
+
+  $("postListing").addEventListener("click", showSell);
+  $("startSelling").addEventListener("click", showSell);
+  $("backHome").addEventListener("click", showHome);
+
+  // Resize the photo so it fits in localStorage
+  $("pPhoto").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const prev = $("photoPreview");
+    if (!file) { photoData = ""; prev.style.display = "none"; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 500 / img.width);
+        const c = document.createElement("canvas");
+        c.width = img.width * scale; c.height = img.height * scale;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        photoData = c.toDataURL("image/jpeg", 0.75);
+        prev.src = photoData; prev.style.display = "block";
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("sellForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const category = $("pCategory").value;
+    const product = {
+      id: Date.now(),
+      name: esc($("pName").value.trim()),
+      art: ART_BY_CAT[category],
+      price: Number($("pPrice").value),
+      unit: $("pUnit").value,
+      qty: Number($("pQty").value),
+      farm: esc($("pFarm").value.trim()),
+      place: esc($("pPlace").value.trim()),
+      tag: $("pTag").value,
+      category,
+      image: photoData
+    };
+    // TODO: send to your backend, e.g. fetch("/api/products", { method: "POST", body: JSON.stringify(product) })
+    PRODUCTS.push(product); myListings.push(product); saveListings();
+    renderTicker(); renderGrid(); renderMine();
+    e.target.reset(); photoData = ""; $("photoPreview").style.display = "none";
+    toast("Listing published!");
+  });
+
+  $("mineList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    const id = Number(b.dataset.del);
+    myListings = myListings.filter(p => p.id !== id);
+    const i = PRODUCTS.findIndex(p => p.id === id); if (i > -1) PRODUCTS.splice(i, 1);
+    saveListings(); renderTicker(); renderGrid(); renderMine();
+  });
+
+  renderHero(); renderChips(); renderTicker(); renderGrid(); updateCart();
+</script>
+</body>
+</html>
