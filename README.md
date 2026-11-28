@@ -1,1 +1,1 @@
-# Agrilink2
+# **Agrilink** is a farmer-to-consumer marketplace that enables farmers to sell their agricultural products directly to consumers. By eliminating unnecessary intermediaries, Agrilink helps farmers earn better profits while allowing consumers to purchase fresh produce at affordable prices.
